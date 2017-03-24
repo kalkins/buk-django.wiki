@@ -1,0 +1,8 @@
+## Språk
+Siden programmeringsspråkene vi bruker for å utvikle nettsida er basert på engelsk, mens innholdet på sida er på norsk er det et lite dilemma å finne ut hvor grensa går.
+
+En mulighet er å bruke så mye norsk som mulig; altså å la alle variabler og kommentarer o.l. være på norsk. Denne metoden har den ulempen at man ofte programmerer noe som ikke har direkte med innholdet å gjøre, eller man følger en oppskrift på engelsk, og da er det lett at engelske variabelnavn sniker seg inn. Dette fører altså fort til en blanding av norske og engelske navn.
+
+En annen mulighet er å skrive alt på engelsk, og bruke djangos oversettelsessystem for å gjøre det om til norsk. Dette er en bedre løsning, men den har fortsatt noen ulemper, hovedsaklig at det er tungvint å bruke oversettelsessystemet når man bare har ett visningsspråk.
+
+Den løsningen vi har valgt er en hybrid: Alle variabler, kommentarer, commit-beskjeder og grennavn skal skrives på engelsk. Alt som blir vist på siden (Hovedsaklig tekststrenger i koden og tekstblokker i sidemalene) skrives på norsk. Denne metoden har også noen problemer, hovedsaklig at det til tider er vanskelig å finne gode variabelnavn på engelsk (for eksempel ble 'styreverv' oversatt til 'board position', noe som ikke virker så naturlig). Vi føler likevel at dette er et bra kompromiss. Det vil også være mulig å endre dette i fremtiden, selv om det kan bli ganske tungvint å gjøre.
