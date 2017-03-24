@@ -1,5 +1,5 @@
-[hente siste versjon fra github]: #hente-siste-versjon-fra-Github
-[laste opp til github]: #laste-opp-til-Github
+[hente siste versjon fra github]: #hente-siste-versjon-fra-github
+[laste opp til github]: #laste-opp-til-github
 
 * [Hente siste versjon fra Github][]
 * [Laste opp til Github][]
