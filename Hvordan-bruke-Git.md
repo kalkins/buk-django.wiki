@@ -1,3 +1,6 @@
+* [Hente siste versjon fra Github](#hente-siste-versjon-fra-Github)
+* [Laste opp til Github](#laste-opp-til-Github)
+
 ## Hente siste versjon fra Github
 Før du kan hente siste versjon av koden må du lagre lokale endringer. Kjør `git status` for å se ulagrede endringer. Hvis du ikke er klar til å lagre disse endringene i en commit kan du kjøre `git stash` for å lagre dem midlertidig.
 
