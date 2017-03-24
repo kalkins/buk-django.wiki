@@ -6,7 +6,15 @@ Før du kan hente siste versjon av koden må du lagre lokale endringer. Kjør `g
 
 Nå som endringene er lagret kan du bytte til grenen du vil oppdatere ved å kjøre f.eks. `git co dev` for å bytte til dev-grenen.
 
-Kjør nå `git pull` for å hente de siste endringene. Bytt til grenen du jobber med og kjør f.eks. `git rebase dev` for å hente oppdateringene til den aktive grenen. Hvis du kjørte `git stash` i stad kan du nå kjøre `git stash apply` for å hente frem de ulagrede endringene igjen.
+Kjør nå `git pull` for å hente de siste endringene. Nå må du sjekke om det er noen oppdateringer av databasen eller python/ruby pakker. Kjør disse kommandoene i konsollen:
+
+```sh
+pip install -r requirements.txt
+python manage.py migrate
+bundle install
+```
+
+Til slutt, bytt til grenen du jobber med og kjør f.eks. `git rebase dev` for å hente oppdateringene til den aktive grenen. Hvis du kjørte `git stash` i stad kan du nå kjøre `git stash apply` for å hente frem de ulagrede endringene igjen.
 
 
 ## Laste opp til Github
