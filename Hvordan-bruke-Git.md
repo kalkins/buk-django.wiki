@@ -10,6 +10,8 @@ Hvis du kan Git fra før bør du likevel lese [Hente siste versjon fra Github][]
 [commit]: #commit
 [hvordan utføre en commit]: #hvordan-utføre-en-commit
 [commit-beskjeder]: #commit-beskjeder
+[branching]: #branching
+[hvordan opprette en ny gren]: #hvordan-opprette-en-ny-gren
 [hente siste versjon fra github]: #hente-siste-versjon-fra-github
 [laste opp til github]: #laste-opp-til-github
 
@@ -17,6 +19,8 @@ Hvis du kan Git fra før bør du likevel lese [Hente siste versjon fra Github][]
 * [Commit][]
     * [Hvordan utføre en commit][]
     * [Commit-beskjeder][]
+* [Branching][]
+    * [Hvordan opprette en ny gren][]
 * [Hente siste versjon fra Github][]
 * [Laste opp til Github][]
 
@@ -49,6 +53,20 @@ Change password requirements
 ```
 
 Hvis du ikke får med alt du vil si i commit-beskjeden kan du legge til en hoveddel. Kjør `git commit` for å åpne et tekstredigeringsprogram (vim er standard). Her skriver du en oppsummerende commit-beskjed på første linje, som følger reglene over. La neste linje være blank, og under der kan du skrive hoveddelen din. Denne kan du skrive som du vil, men hold deg under 72 tegn i bredden.
+
+# Branching
+Ofte vil man jobbe med noe, men likevel ha mulighet til å gå tilbake og jobbe med noe annet før det er ferdig. Et vanlig eksempel er at man holder på å lage ny funksjonalitet som tar lang tid, og så plutselig må fikse en bug med en gang. Løsningen på dette er branching, der man oppretter en gren (branch) for hver ting man jobber med, og så slår den sammen med hovedgrenen når man er ferdig. Man kan når som helst bytte mellom grener, og endringer i én gren påvirker ikke de andre.
+
+Her bruker vi [denne](http://nvie.com/posts/a-successful-git-branching-model/) branching-modellen. Vi har altså en master-gren som representerer koden som kjører på serveren, og en dev-gren der vi legger til ny funksjonalitet. Når funksjonaliteten er klar slås dev inn i master, og koden lastes opp til serveren. Vi bruker også midlertidige grener for hver ny funksjon eller feilretting.
+
+Når du oppretter en ny gren blir den en fortsettelse av grenen du laget den fra. Vanligvis lages nye funksjonsgrener fra dev, men av og til er det best å lage en ny gren fra en annen funksjonsgren, hvis du vil utvide funksjonaliteten før den er klar til å slås sammen med dev.
+
+Når du er ferdig med den nye funksjonaliteten skal den lastes opp til Github. [Se her for detaljer][laste opp til github].
+
+### Hvordan opprette en ny gren
+Først, kjør `git branch` for å sjekke at du er i riktig gren. Hvis ikke, kjør `git checkout <gren>`. Hvis du bare vil opprette en ny gren uten å bytte til den, kjør `git branch <ny gren navn>`. Hvis du vil opprette den og bytte til den med en gang, kjør `git checkout -b <ny gren navn>`.
+
+Navnet på grenen skal tydelig forklare formålet med grenen. Prøv å bruke under 4 ord, bruk bindestrek istedenfor punktum, og bruk bare små bokstaver.
 
 # Hente siste versjon fra Github
 Før du kan hente siste versjon av koden må du lagre lokale endringer. Kjør `git status` for å se ulagrede endringer. Hvis du ikke er klar til å lagre disse endringene i en commit kan du kjøre `git stash` for å lagre dem midlertidig.
