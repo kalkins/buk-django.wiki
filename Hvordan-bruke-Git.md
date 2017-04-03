@@ -3,7 +3,7 @@ Dette er en grunnleggende introduksjon til Git og Github, og skal inkludere alt 
 Hvis du kan Git fra før bør du likevel lese [Hente siste versjon fra Github][] og [Laste opp til Github][] for
 å se den spesielle fremgangsmåten for dette prosjektet.
 
-## Innhold
+# Innhold
 
 <!-- Definer alle lenker til overskrifter her -->
 [hva er git og github]: #hva-er-git-og-github
@@ -20,7 +20,7 @@ Hvis du kan Git fra før bør du likevel lese [Hente siste versjon fra Github][]
 * [Hente siste versjon fra Github][]
 * [Laste opp til Github][]
 
-## Hva er Git og Github
+# Hva er Git og Github
 Git er et mye brukt versjonskontrollsystem, som vil si at du lagrer prosjektet i mange versjoner, istedenfor bare den nyeste. Dette gjør at man når som helst kan gå tilbake til, eller sammenlikne med, en tidligere versjon av koden.
 
 Git baserer seg på grener (branch), som gjør at man kan jobbe med forskjellige ting sammtidig. Man kan altså
@@ -29,7 +29,7 @@ Når begge grenene er ferdige kan de slås sammen.
 
 Github er en nettside der man laster opp Git repositories (prosjekter, ofte forkortet til repos), og deler dem med andre.
 
-## Commit
+# Commit
 Når du gjør en commit lagrer du endringene du har gjort til repoet. Hver commit viser da til et trinn i utviklingen av programmet. En commit skal helst være så liten som mulig, men hver commit skal kunne fungere hvis man går tilbake til den senere.
 
 For eksempel; si at du har lagt til en ny knapp. Da kan du lage én commit for implementering av selve knappen, og en annen for utseende, eller du kan ha en med både implementasjon og utseende. Du kan derimot ikke ha en commit der du legger til selve knappen hvis den ikke gjør noe enda. Da må du vente til du har fått den til å virke. Du kan heller ikke ha en commit der du legger til knappen og samtidig fikser en feil i en annen del av koden. Dette skal heller gjøres i to commits. Grunnen til dette er at det blir lettere for andre å se hva du har gjort, og det vil være lettere å finne feil i koden senere.
@@ -50,7 +50,7 @@ Change password requirements
 
 Hvis du ikke får med alt du vil si i commit-beskjeden kan du legge til en hoveddel. Kjør `git commit` for å åpne et tekstredigeringsprogram (vim er standard). Her skriver du en oppsummerende commit-beskjed på første linje, som følger reglene over. La neste linje være blank, og under der kan du skrive hoveddelen din. Denne kan du skrive som du vil, men hold deg under 72 tegn i bredden.
 
-## Hente siste versjon fra Github
+# Hente siste versjon fra Github
 Før du kan hente siste versjon av koden må du lagre lokale endringer. Kjør `git status` for å se ulagrede endringer. Hvis du ikke er klar til å lagre disse endringene i en commit kan du kjøre `git stash` for å lagre dem midlertidig.
 
 Nå som endringene er lagret kan du bytte til grenen du vil oppdatere ved å kjøre f.eks. `git co dev` for å bytte til dev-grenen.
@@ -66,7 +66,7 @@ bundle install
 Til slutt, bytt til grenen du jobber med og kjør f.eks. `git rebase dev` for å hente oppdateringene til den aktive grenen. Hvis du kjørte `git stash` i stad kan du nå kjøre `git stash apply` for å hente frem de ulagrede endringene igjen.
 
 
-## Laste opp til Github
+# Laste opp til Github
 Vi bruker hovedsaklig [Github Flow](https://help.github.com/articles/github-flow/), som er beskrevet her, for å dele endringer. Andre metoder, som forking, fungerer også så lenge de bruker pull requests, siden vi vil helst at alle som jobber med repoet har mulighet til å se over endringene før de blir lagt til.
 
 Når du har gjort ferdig noe i en egen gren laster du opp den grenen til Github ved å kjøre `git push -u origin <branch>`, der du erstatter <branch> med navnet på grenen. Du kan finne navnet ved å kjøre `git branch` og se hvilken som er markert.
