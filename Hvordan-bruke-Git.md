@@ -5,10 +5,12 @@ Hvis du kan Git fra før bør du likevel lese [Hente siste versjon fra Github][]
 
 <!-- Definer alle lenker til overskrifter her -->
 [hva er git og github]: #hva-er-git-og-github
+[commit]: #commit
 [hente siste versjon fra github]: #hente-siste-versjon-fra-github
 [laste opp til github]: #laste-opp-til-github
 
 * [Hva er Git og Github][]
+* [Commit][]
 * [Hente siste versjon fra Github][]
 * [Laste opp til Github][]
 
@@ -25,6 +27,22 @@ Github er en nettside der man laster opp Git repositories (prosjekter, ofte fork
 Når du gjør en commit lagrer du endringene du har gjort til repoet. Hver commit viser da til et trinn i utviklingen av programmet. En commit skal helst være så liten som mulig, men hver commit skal kunne fungere hvis man går tilbake til den senere.
 
 For eksempel; si at du har lagt til en ny knapp. Da kan du lage én commit for implementering av selve knappen, og en annen for utseende, eller du kan ha en med både implementasjon og utseende. Du kan derimot ikke ha en commit der du legger til selve knappen hvis den ikke gjør noe enda. Da må du vente til du har fått den til å virke. Du kan heller ikke ha en commit der du legger til knappen og samtidig fikser en feil i en annen del av koden. Dette skal heller gjøres i to commits. Grunnen til dette er at det blir lettere for andre å se hva du har gjort, og det vil være lettere å finne feil i koden senere.
+
+### Hvordan utføre en commit
+Etter at du har gjort endringene dine, kjør kommandoen `git status` for å dobbelsjekke hvilke filer som har blitt endret. Kjør `git add <fil>` for hver av filene, og erstatt <fil> med filveien. Nå kan du kjøre `git status` igjen for å sjekke at de riktige filene har blitt lagt til. Når du er ferdig kjører du `git commit -m "<commit beskjed>"`.
+
+### Commit-beskjeder
+En commit-beskjed ('commit message' på engelsk) er en beskrivelse av hva commiten gjør. Alle commit-beskjeder skal skrives på engelsk, se [Kodestil/Språk](https://github.com/kalkins/buk-django/wiki/Kodestil#spr%C3%A5k) for begrunnelse.
+
+En commit-beskjed skal følge [disse](https://chris.beams.io/posts/git-commit/) reglene. Kort sagt skal commit beskjeden kunne fullføre setningen `If applied, this commit will ...`. Commit-beskjeder skal også ha stor forbokstav, men ikke punktum, og være på under 50 tegn. Beskjeden skal heller ikke si hvordan noe ble gjort (det kan kommentarer i koden gjøre), men hva som ble gjort, og om nødvendig hvorfor det ble gjort. Her er eksempler på noen commit-beskjeder:
+
+```sh
+Fix a bug that let people login without a password
+Add a like-button to forum posts
+Change password requirements
+```
+
+Hvis du ikke får med alt du vil si i commit-beskjeden kan du legge til en hoveddel. Kjør `git commit` for å åpne et tekstredigeringsprogram (vim er standard). Her skriver du en oppsummerende commit-beskjed på første linje, som følger reglene over. La neste linje være blank, og under der kan du skrive hoveddelen din. Denne kan du skrive som du vil, men hold deg under 72 tegn i bredden.
 
 ## Hente siste versjon fra Github
 Før du kan hente siste versjon av koden må du lagre lokale endringer. Kjør `git status` for å se ulagrede endringer. Hvis du ikke er klar til å lagre disse endringene i en commit kan du kjøre `git stash` for å lagre dem midlertidig.
