@@ -1,8 +1,30 @@
+Dette er en grunnleggende introduksjon til Git og Github, og skal inkludere alt du trenger til dette prosjektet.
+
+Hvis du kan Git fra før bør du likevel lese [Hente siste versjon fra Github][] og [Laste opp til Github][] for
+å se den spesielle fremgangsmåten for dette prosjektet.
+
+<!-- Definer alle lenker til overskrifter her -->
+[hva er git og github]: #hva-er-git-og-github
 [hente siste versjon fra github]: #hente-siste-versjon-fra-github
 [laste opp til github]: #laste-opp-til-github
 
+* [Hva er Git og Github][]
 * [Hente siste versjon fra Github][]
 * [Laste opp til Github][]
+
+## Hva er Git og Github
+Git er et mye brukt versjonskontrollsystem, som vil si at du lagrer prosjektet i mange versjoner, istedenfor bare den nyeste. Dette gjør at man når som helst kan gå tilbake til, eller sammenlikne med, en tidligere versjon av koden.
+
+Git baserer seg på grener (branch), som gjør at man kan jobbe med forskjellige ting sammtidig. Man kan altså
+jobbe med en funksjon i en gren mens man fikser en feil i en annen, uten at endringene i den ene påvirker den andre.
+Når begge grenene er ferdige kan de slås sammen.
+
+Github er en nettside der man laster opp Git repositories (prosjekter, ofte forkortet til repos), og deler dem med andre.
+
+## Commit
+Når du gjør en commit lagrer du endringene du har gjort til repoet. Hver commit viser da til et trinn i utviklingen av programmet. En commit skal helst være så liten som mulig, men hver commit skal kunne fungere hvis man går tilbake til den senere.
+
+For eksempel; si at du har lagt til en ny knapp. Da kan du lage én commit for implementering av selve knappen, og en annen for utseende, eller du kan ha en med både implementasjon og utseende. Du kan derimot ikke ha en commit der du legger til selve knappen hvis den ikke gjør noe enda. Da må du vente til du har fått den til å virke. Du kan heller ikke ha en commit der du legger til knappen og samtidig fikser en feil i en annen del av koden. Dette skal heller gjøres i to commits. Grunnen til dette er at det blir lettere for andre å se hva du har gjort, og det vil være lettere å finne feil i koden senere.
 
 ## Hente siste versjon fra Github
 Før du kan hente siste versjon av koden må du lagre lokale endringer. Kjør `git status` for å se ulagrede endringer. Hvis du ikke er klar til å lagre disse endringene i en commit kan du kjøre `git stash` for å lagre dem midlertidig.
