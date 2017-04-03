@@ -3,14 +3,20 @@ Dette er en grunnleggende introduksjon til Git og Github, og skal inkludere alt 
 Hvis du kan Git fra før bør du likevel lese [Hente siste versjon fra Github][] og [Laste opp til Github][] for
 å se den spesielle fremgangsmåten for dette prosjektet.
 
+## Innhold
+
 <!-- Definer alle lenker til overskrifter her -->
 [hva er git og github]: #hva-er-git-og-github
 [commit]: #commit
+[hvordan utføre en commit]: #hvordan-utføre-en-commit
+[commit-beskjeder]: #commit-beskjeder
 [hente siste versjon fra github]: #hente-siste-versjon-fra-github
 [laste opp til github]: #laste-opp-til-github
 
 * [Hva er Git og Github][]
 * [Commit][]
+    * [Hvordan utføre en commit][]
+    * [Commit-beskjeder][]
 * [Hente siste versjon fra Github][]
 * [Laste opp til Github][]
 
