@@ -1,4 +1,44 @@
-## Språk
+[python]: #python
+[html]: #html
+[sass]: #sass
+[språk]: #språk
+
+Her er de grunnleggende stilreglene som gjelder for de forskjellige programmeringsspråkene vi bruker. Disse reglene har blitt satt slik at vi lett kan lese hverandres kode, og fokusere på hva den gjør istedenfor formateringen. Disse reglene er ikke perfekte, og du må gjerne komme med forslag til endringer. Det viktigste er at alle følger de reglene som blir bestemt.
+
+En ting som er felles for alle språkene er innrykk, eller indentation på engelsk. Python har veldig klare regler på dette som må følges for at koden skal fungere. Siden vi må gjøre det sånn i ett språk gjør vi det også i de andre. Regelen er altså myke innrykk med 4 mellomrom. Endre innstillingene i tekstredigeringsprogrammet dit til å gi det når du trykker på TAB, så trenger du ikke å gå rundt og huske på det.
+
+Regler for kommentarer er også de samme for alle språk. Koden du skriver bør være selvforklarende, så kommentarer skal ikke forklare hvordan noe blir gjort, men hva og hvorfor, med mindre det er selvsagt. Kommentarer skal alltid skrives som fulle setninger med stor forbokstav, med mindre det første ordet er et variabelnavn eller liknende, da skal det stå slik det pleier. Hvis det er en kort kommentar trengs ikke punktum.
+
+## Innhold
+* [Python][]
+* [SASS][]
+* [Språk][]
+
+# Python
+Vi følger [PEP8](https://www.python.org/dev/peps/pep-0008/), som er pythons egen stilguide. Du trenger ikke å lese hele, men gjør deg kjent med reglene for de elementene du bruker ofte, og sjekk den hvis du prøver deg på noe du ikke er kjent med.
+
+# Sass
+* Filnavn
+    * Sass-filer som importeres direkte i HTML begynner med en bokstav, f.eks. `member-list.scss`. Filer som importeres av andre sass-filer skal begynne med understrek, f.eks. `_fonts.scss`
+    * Filnavn skal bare bestå av små tegn. Hvis det trengs flere ord skal bindestrek brukes mellom ordene
+* Innrykk
+    * Myke innrykk med 4 mellomrom. Les toppen av siden
+    * Hver blokk (mellom to klammeparenteser) skal være rykket inn ett nivå
+* Variabler
+    * Hvis en verdi brukes flere steder, og de henger sammen, skal den flyttes til en variabel
+    * Variabelnavn skal bare bestå av små tegn, med bindestrek istedenfor mellomrom
+    * Navnet på en variabel skal umiddelbart forklare hva den gjør
+    * Filen er lang (ca. 100 linjer) skal variabler flyttes til en egen fil `_variabler.scss` i samme mappe, og importeres tilbake
+    * Variabeldeklarasjoner skal samles på begynnelsen av filen, og de skal grupperes etter hva de gjelder for
+* Annet
+    * Det skal være ett mellomrom mellom selector og begynnende klammeparentes `{`
+    * Avsluttende klammeparentes `}` skal være på en egen linje. Linjen etter skal være blank med mindre den inneholder en annen `}`
+    * Det skal være ett mellomrom etter kolon
+    * Attributter kommer først, uten blanke linjer mellom med mindre det hjelper leselighet
+    * Det skal være en blank linje mellom attributter og nestede elementer
+
+
+# Språk
 Siden programmeringsspråkene vi bruker for å utvikle nettsida er basert på engelsk, mens innholdet på sida er på norsk er det et lite dilemma å finne ut hvor grensa går.
 
 En mulighet er å bruke så mye norsk som mulig; altså å la alle variabler og kommentarer o.l. være på norsk. Denne metoden har den ulempen at man ofte programmerer noe som ikke har direkte med innholdet å gjøre, eller man følger en oppskrift på engelsk, og da er det lett at engelske variabelnavn sniker seg inn. Dette fører altså fort til en blanding av norske og engelske navn.
