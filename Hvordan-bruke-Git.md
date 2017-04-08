@@ -1,6 +1,6 @@
 Dette er en grunnleggende introduksjon til Git og Github, og skal inkludere alt du trenger til dette prosjektet.
 
-Hvis du kan Git fra før bør du likevel lese [Hente siste versjon fra Github][] og [Laste opp til Github][] for
+Hvis du kan Git fra før bør du likevel lese om [Commit-beskjeder][], [Hente siste versjon fra Github][] og [Laste opp til Github][] for
 å se den spesielle fremgangsmåten for dette prosjektet.
 
 # Innhold
