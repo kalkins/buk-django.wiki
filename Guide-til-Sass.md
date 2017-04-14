@@ -2,6 +2,8 @@ Sass er stilspråket som vi bruker til å designe utseende til nettsiden. Du bø
 
 For å bruke Sass må du installere ruby ([lenke for Windows](http://rubyinstaller.org/)) og [sette det opp](https://github.com/kalkins/buk-django/wiki/Kom-i-gang#sette-opp-ruby). Så må du kjøre kommandoen `compass watch` i bash, så blir Sass-filer automatisk kompilert når du gjør endringer på dem.
 
+Et sammendrag av reglene for koding i Sass finnes [her](https://github.com/kalkins/buk-django/wiki/Kodestil#sass).
+
 [hva er sass?]: #hva-er-sass
 [spesielle funksjoner]: #spesielle-funksjoner
 [importering]: #importering
