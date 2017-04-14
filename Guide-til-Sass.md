@@ -30,6 +30,14 @@ Et sammendrag av reglene for koding i Sass finnes [her](https://github.com/kalki
 [Sass](http://sass-lang.com/) er en utvidelse av CSS. Når du har skrevet koden din i Sass blir den kompilert til vanlig CSS. Sass kan altså ikke gjøre noe du ikke kan gjøre i ren CSS, men den gjør ting mye enklere med blant annet støtte for nesting og variabler. Sass er også fullt kompatibel med CSS, så du kan skrive ren CSS i Sass filene hvis du heller vil det.
 
 
+# Bruk av enheter
+For at designet av nettsiden skal være konsistent på tvers av enheter skal alltid relative enheter brukes. Unntaket er bredden på kanter, der `px` er akseptabelt, og `0`, som er enhetsløst.
+
+Hovedsaklig er det `rem` som skal brukes, siden det er konsistent over hele siden, men `em` er nok likevel mer brukt, mest av gammel vane. Problemet med `em` er at det er relativt til skriftstørrelsen der den brukes, så `1em` kan være forskjellig i `body` i `div.header`. `rem` er derimot relativt til skriftstørrelsen ved `html` elementet, og er derfor det samme overalt på siden.
+
+I enkelte situasjoner vil andre relative enheter som `vh` og `vw`. Se [her](https://developer.mozilla.org/en-US/docs/Web/CSS/length) for detaljer om enhetene i CSS.
+
+
 # Spesielle funksjoner
 ## Importering
 Sass utvider CSS sin importering av filer ved at den setter filene sammen når de kompileres istedenfor å hente alle filene hver gang en bruker går inn på nettsiden. Vi bruker oppdeling og importering av Sass-filer til å holde hver fil kort og oversiktelig, og for å organisere dem i mapper etter hvilket element de påvirker. Dette gjør det mye lettere å finne koden som påvirker et bestemt element i steden for å grave gjennom en stor fil.
