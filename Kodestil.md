@@ -28,8 +28,16 @@ Vi følger [PEP8](https://www.python.org/dev/peps/pep-0008/), som er pythons ege
     * Hvis en verdi brukes flere steder, og de henger sammen, skal den flyttes til en variabel
     * Variabelnavn skal bare bestå av små tegn, med bindestrek istedenfor mellomrom
     * Navnet på en variabel skal umiddelbart forklare hva den gjør
-    * Filen er lang (ca. 100 linjer) skal variabler flyttes til en egen fil `_variabler.scss` i samme mappe, og importeres tilbake
+    * Hvis filen er lang (mer enn ca. 100 linjer) skal alle ikke-trivielle verdier flyttes til variabler
+    * Hvis en variabel brukes av flere filer skal alle variabler flyttes til en egen fil `_variabler.scss` i samme mappe, og importeres tilbake
     * Variabeldeklarasjoner skal samles på begynnelsen av filen, og de skal grupperes etter hva de gjelder for
+* Mixin og arv
+    * Mixins skal defineres først i fila, etter importering av filer
+    * Elementer som blir arvet skal defineres etter mixins. Siden disse ligner på css-klasser skal det kommenteres at de blir arvet
+    * `@extend` kommer før `@include`, som kommer før attributtene
+    * Arv skal bare brukes hvis elementene er relatert, f.eks. ved at de gjør en liknende oppgave
+    * Mixins må brukes hvis det trengs argumenter
+    * Hvis du er usikker, bruk mixin
 * Annet
     * Det skal være ett mellomrom mellom selector og begynnende klammeparentes `{`
     * Avsluttende klammeparentes `}` skal være på en egen linje. Linjen etter skal være blank med mindre den inneholder en annen `}`
