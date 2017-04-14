@@ -8,6 +8,8 @@ For å bruke Sass må du installere ruby ([lenke for Windows](http://rubyinstall
 [regler for importering]: #regler-for-importering
 [variabler]: #variabler
 [regler for variabler]: #regler-for-variabler
+[nesting]: #nesting
+[regler for nesting]: #regler-for-nesting
 
 * [Hva er Sass?][]
 * [Spesielle funksjoner][]
@@ -15,6 +17,8 @@ For å bruke Sass må du installere ruby ([lenke for Windows](http://rubyinstall
         * [Regler for importering][]
     * [Variabler][]
         * [Regler for variabler][]
+    * [Nesting][]
+        * [Regler for nesting][]
 
 # Hva er Sass?
 [Sass](http://sass-lang.com/) er en utvidelse av CSS. Når du har skrevet koden din i Sass blir den kompilert til vanlig CSS. Sass kan altså ikke gjøre noe du ikke kan gjøre i ren CSS, men den gjør ting mye enklere med blant annet støtte for nesting og variabler. Sass er også fullt kompatibel med CSS, så du kan skrive ren CSS i Sass filene hvis du heller vil det.
@@ -126,3 +130,87 @@ Når samme verdi brukes flere steder, og det henger sammen, skal det brukes en v
 Alle variabler skal plasseres på toppen av dokumentet, etter importeringer. Hvis variablene kan eller skal brukes i flere filer skal de flyttes til en file `_variabler.scss` i den øverste mappen som har en fil som variabelen skal brukes i. Hvis en variabel brukes av flere apper, men ikke hører til spesielt i én app skal den ligge i base, og helst i en undermappe. Hvis det er en variabelfil i en mappe skal alle variabler i andre filer i mappen flyttes til denne filen. Variablene skal da grupperes etter bruksområde, og en kommentar skal beskrive hva hver gruppe gjør.
 
 Variabler skal ha utvetydige navn som beskriver hva de gjør og hvor de brukes, f.eks. `$header-text-color` istedenfor `$text-color`. Alle variabler vil være tilgjengelige i alle filer, så det er viktig med unike navn. Alle navn skal inneholde bare små bokstaver, men bindestrek istedenfor mellomrom. Variabelnavn skal være på engelsk. Hvis det er et norsk ord som ikke kan oversettes skal hele navnet være på norsk, ikke bare ordet.
+
+## Nesting
+Sass tillater nesting for å unngå gjenntagelse av regler.
+
+```sass
+.header {
+    font: Helvetica;
+
+    .nav {
+        color: #546;
+    }
+}
+```
+
+Ved kompilering blir dette omgjort til følgende CSS:
+
+```css
+.header {
+    font: Helvetica;
+}
+
+.header .nav {
+    color: #546;
+}
+```
+
+Nesting gjør altså at vi kan skrive kortere og enklere kode, og det er lett å forstå hva som skjer når du ser koden.
+
+Du kan også bruke nesting med mer avanserte regler:
+
+```sass
+.header > div {
+    font: Helvetica;
+
+    &:hover {
+        font-style: italic;
+
+        a {
+            color: #259;
+        }
+    }
+
+    > a {
+        color: #641;
+
+        ~ div {
+            display: inline-block;
+        }
+    }
+}
+```
+
+Som blir kompilert til:
+
+```css
+.header > div {
+    font: Helvetica;
+}
+
+.header > div:hover {
+    font-style: italic;
+}
+
+.header > div:hover a {
+    color: #259;
+}
+
+.header > div > a {
+    color: #641;
+}
+
+.header > div > a ~ div {
+    display: inline-block;
+}
+```
+
+Merk at for å bruke f.eks. `:hover`, `:checked` eller `::after` med nesting må det plasseres en `&` foran.
+
+Dette er ikke et eksempel på god kode, men den viser hvordan nesting kan brukes.
+
+### Regler for nesting
+Nesting skal brukes for å forenkle css-regler, og det skal brukes overalt der det kan. Hvis du ser at du skriver den samme regelen flere ganger med bare små endringer kan det sannsynligvis nestes. Men selv om nesting er bra skal det ikke gjøres for mye. F.eks. hvis du har en klasse `.header` som bare brukes på ett sted, eller der stedet den brukes ikke påvirker utseende, skal denne ikke plasseres inni en annen blokk. Hvis du har mer enn 5 nivåer med nesting bør du tenke ut en annen måte å gjøre det på.
+
+Nesting skal komme etter attributter, og de skal sorteres etter slik at regler som påvirker dette elementet, som `&:hover`, kommer først, så søsken, så barn osv.
