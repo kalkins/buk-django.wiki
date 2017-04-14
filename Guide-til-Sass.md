@@ -4,11 +4,15 @@ For å bruke Sass må du installere ruby ([lenke for Windows](http://rubyinstall
 
 [hva er sass?]: #hva-er-sass
 [spesielle funksjoner]: #spesielle-funksjoner
+[importering]: #importering
+[regler for importering]: #regler-for-importering
 [variabler]: #variabler
 [regler for variabler]: #regler-for-variabler
 
 * [Hva er Sass?][]
 * [Spesielle funksjoner][]
+    * [Importering][]
+        * [Regler for importering][]
     * [Variabler][]
         * [Regler for variabler][]
 
@@ -17,7 +21,47 @@ For å bruke Sass må du installere ruby ([lenke for Windows](http://rubyinstall
 
 
 # Spesielle funksjoner
-Dette er noen av de viktigste funksjonene du får i Sass, som du ikke har i CSS.
+## Importering
+Sass utvider CSS sin importering av filer ved at den setter filene sammen når de kompileres istedenfor å hente alle filene hver gang en bruker går inn på nettsiden. Vi bruker oppdeling og importering av Sass-filer til å holde hver fil kort og oversiktelig, og for å organisere dem i mapper etter hvilket element de påvirker. Dette gjør det mye lettere å finne koden som påvirker et bestemt element i steden for å grave gjennom en stor fil.
+
+```sass
+// header/_variables.scss
+
+$header-font-color: #646;
+```
+
+```sass
+// header/_header.scss
+
+@import 'variables'
+
+.header {
+    color: $header-font-color;
+}
+```
+
+```sass
+// base.scss
+
+@import 'header/header';
+
+body {
+    font: Helvetica;
+}
+```
+
+Legg merke til at du ikke trenger å skrive hele filnavnet når du importerer en fil. Når disse filene blir kompilert vil `@import 'base/header` erstattet med innholdet i filen.
+
+### Regler for importering
+Filer som importeres av andre Sass-filer skal begynne med understrek, f.eks. `_header.scss`, mens filer som importeres i HTML ikke har det.
+
+Alle importeringer skal komme på begynnelsen av filen. Rekkefølgen skal være fra mest grunnleggende, som alt som påvirker `body`, til mest høyliggende.
+
+Alle filene i `base/static/base/css/` skal være delt opp så mye som mulig. Andre filer trenger ikke å deles opp, med mindre deler av koden skal brukes av flere filer.
+
+Alle mindre filer som tar for seg en spesiell del av siden skal plasseres i en mappe med et navn som viser hvilken del av siden filene påvirker. Filene skal igjen deles i underkategorier, men trenger ikke å plasseres i undermapper. Hvis denne mappen inneholder flere filer skal det opprettes nye filer som importerer de filene som er nødvendig for forskjellige situasjoner. Det er disse filene som skal importeres av hovedfila. Dette gjør for å unngå alt for mange importeringer i hovedfila.
+
+For et eksempel på hvordan dette kan gjøres, se `base/static/base/css/header/`.
 
 ## Variabler
 Det er ofte man bruker samme verdi på forskjellige steder i et stilark, for eksempel med farger, tekst og størrelser på elementer. I vanlig CSS er det problematisk å endre disse verdiene fordi du må endre dem på hvert enkelt sted de har blitt brukt. I Sass har vi heldigvis variabler som lar oss lagre disse verdiene på ett sted, og så bruke variabelen der vi trenger den. Variabler opprettes slik:
