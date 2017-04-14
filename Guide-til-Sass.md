@@ -10,6 +10,8 @@ For å bruke Sass må du installere ruby ([lenke for Windows](http://rubyinstall
 [regler for variabler]: #regler-for-variabler
 [nesting]: #nesting
 [regler for nesting]: #regler-for-nesting
+[mixin]: #mixin
+[arv]: #arv
 
 * [Hva er Sass?][]
 * [Spesielle funksjoner][]
@@ -19,6 +21,8 @@ For å bruke Sass må du installere ruby ([lenke for Windows](http://rubyinstall
         * [Regler for variabler][]
     * [Nesting][]
         * [Regler for nesting][]
+    * [Mixin][]
+    * [Arv][]
 
 # Hva er Sass?
 [Sass](http://sass-lang.com/) er en utvidelse av CSS. Når du har skrevet koden din i Sass blir den kompilert til vanlig CSS. Sass kan altså ikke gjøre noe du ikke kan gjøre i ren CSS, men den gjør ting mye enklere med blant annet støtte for nesting og variabler. Sass er også fullt kompatibel med CSS, så du kan skrive ren CSS i Sass filene hvis du heller vil det.
@@ -214,3 +218,92 @@ Dette er ikke et eksempel på god kode, men den viser hvordan nesting kan brukes
 Nesting skal brukes for å forenkle css-regler, og det skal brukes overalt der det kan. Hvis du ser at du skriver den samme regelen flere ganger med bare små endringer kan det sannsynligvis nestes. Men selv om nesting er bra skal det ikke gjøres for mye. F.eks. hvis du har en klasse `.header` som bare brukes på ett sted, eller der stedet den brukes ikke påvirker utseende, skal denne ikke plasseres inni en annen blokk. Hvis du har mer enn 5 nivåer med nesting bør du tenke ut en annen måte å gjøre det på.
 
 Nesting skal komme etter attributter, og de skal sorteres etter slik at regler som påvirker dette elementet, som `&:hover`, kommer først, så søsken, så barn osv.
+
+## Mixin
+En mixin lar deg bruke den samme koden i flere forskjellige elementer.
+
+```sass
+@mixin simple-border {
+    border: 1px solid black;
+}
+
+@mixin border-radius($radius) {
+    -webkit-border-radius: $radius;
+    -moz-border-radius: $radius;
+    -ms-border-radius: $radius;
+    border-radius: $radius;
+}
+
+.box {
+    @include simple-border;
+    @include border-radius(10px);
+}
+```
+
+Dette kompileres til:
+
+```css
+.box {
+    border: 1px solid black;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    border-radius: 10px;
+}
+```
+
+En mixin ligner altså på en funksjon i et programmeringsspråk, og den kan ta ingen, én, eller flere argumenter. En mixin kan være så avansert som du vil, og kan inneholde blant annet nesting.
+
+Mixins skal brukes når de samme linjene med kode brukes flere steder, og disse linjene henger sammen. Inkluderinger av mixins skal skje før attributtene defineres.
+
+## Arv
+Arv ligner på mixins, men det er noen viktige forskjeller. La oss ta et eksempel:
+
+```sass
+.message {
+    border: 1px solid #ccc;
+    padding: 10px;
+    color: #333;
+}
+
+.success {
+    @extend .message;
+    border-color: green;
+}
+
+.error {
+    @extend .message;
+    border-color: red;
+}
+
+.warning {
+    @extend .message;
+    border-color: yellow;
+}
+```
+
+Som kompileres til:
+
+```css
+.message, .success, .error, .warning {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    color: #333;
+}
+
+.success {
+    border-color: green;
+}
+
+.error {
+    border-color: red;
+}
+
+.warning {
+    border-color: yellow;
+}
+```
+
+Arv oppfører seg altså som en css-klasse, men du trenger ikke å gi klassen `.message` til et HTML-element for at den skal virke.
+
+Hovedforskjellene på mixin og arv er at mixin kan ta argumenter, mens arv tar mindre plass. Regelen er at arv bare skal brukes hvis elementene er relaterte til hverandre, altså at de er søsken som arver egenskaper fra en felles opprinnelse. Mixins skal brukes hvis det trengs argumenter, eller hvis elementene ikke er relaterte.
