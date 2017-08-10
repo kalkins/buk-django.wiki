@@ -2,7 +2,7 @@ This file, and the files for [models](models.html), [views](views.html), and [te
 
 These pages are written in english, as opposed to the rest of the wiki, because it's not site specific, and to make it more natural to use programming nomenclature.
 
-- [What is django](#what-is-django?)
+- [What is django?](#what-is-django)
 - [Getting started](#getting-started)
 - [File structure](#file-structure)
 - [URLs](#urls)
