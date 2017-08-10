@@ -2,6 +2,13 @@ This file, and the files for [models](models.html), [views](views.html), and [te
 
 These pages are written in english, as opposed to the rest of the wiki, because it's not site specific, and to make it more natural to use programming nomenclature.
 
+- [What is django](#what-is-django?)
+- [Getting started](#getting-started)
+- [File structure](#file-structure)
+- [URLs](#urls)
+    - [Including other URL configs](#including-other-url-configs)
+    - [Naming URLs](#naming-urls)
+
 # What is django?
 [Django](https://www.djangoproject.com/) is a python framework for making websites that offers many features that makes it fast and easy to use.
 
@@ -57,7 +64,7 @@ The second URL is a little more complex. `[0-9]` means that it matches any numbe
 
 The last URL shows off named capture groups. When a opening parenthesis is followed by `?P<name>` the value captured by that group is passed as a named parameter to the view. So, if we go to the URL `articles/2017/08/10/` it calls the function `views.article_detail(request, year="2017", month="08", day="10")`.
 
-## Including other URL files
+## Including other URL configs
 [Django docs](https://docs.djangoproject.com/en/1.11/topics/http/urls/#including-other-urlconfs)
 
 When your project starts to grow and you get many apps, the URL config file can get pretty big. Then it's usually best to split it up and put a piece in each app. Take this example:
@@ -115,3 +122,46 @@ urlpatterns = [
 ```
 
 Notice that when a URL is sent to another URLconf, it removes the part that it already matched. Also, we leave of the `$` so that the included file can match the rest.
+
+## Naming URLs
+[Django docs](https://docs.djangoproject.com/en/1.11/topics/http/urls/#naming-url-patterns)
+
+When we are linking to other parts of the website, we usually don't want to write the full URL. The way around this is with named URL patterns. Take a look at this:
+
+```python
+from django.conf.urls import url
+
+from . import views
+
+urlpatterns = [
+    url(r'^articles/$', views.archive, name='archive'),
+    url(r'^articles/([0-9]{4})/$', views.year_archive, name='year_archive'),
+    url(r'^articles/(?<year>[0-9]{4})/(?<month>[0-9]{2})/$', views.month_archive, name='month_archive'),
+]
+```
+
+When we want to link to these pages in the future, we just use these names. If we want to link to the first URL in a view we use `{% url 'archive' %}`. In a view we do this:
+
+```python
+from django.urls import reverse
+
+reverse('archive')
+```
+
+If the URL name is set dynamically you might want `reverse_lazy` instead.
+
+When the URL takes a parameter, we simply pass it like this:
+
+```djhtml
+# In template
+{% url 'year_archive' 2017 %}
+{% url 'month_archive' year=2017 month=07 %}
+```
+
+```python
+# In python
+from django.urls import reverse
+
+reverse('year_archive', args=[2017])
+reverse('month_archive', kwargs={'year': 2017, 'month': 7})
+```
